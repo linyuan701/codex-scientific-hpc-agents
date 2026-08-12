@@ -1,0 +1,29 @@
+# EXAMPLE ONLY. Do not install without replacing placeholders and reviewing the
+# resulting command on your system. Runtime permission does not authorize a
+# scientific workflow, Slurm submission, resource change, or publication.
+
+# This prompt rule is intentionally narrow: fixed SSH safety options, a fixed
+# read-only scheduler query, a fixed account placeholder, and a fixed host.
+# `prefix_rule` is prefix-based, so test both expected and unexpected argv.
+prefix_rule(
+    pattern = [
+        "ssh",
+        "-o",
+        "ClearAllForwardings=yes",
+        "-T",
+        "-o",
+        "RemoteCommand=squeue -u <USERNAME> -h",
+        "<HPC_HOST>",
+    ],
+    decision = "prompt",
+    justification = "Prompt for a bounded read-only Slurm status query",
+)
+
+# Test the installed local rule with positive and negative cases. Examples:
+# codex execpolicy check --pretty --rules <RULES_FILE> -- ssh -o ClearAllForwardings=yes -T -o "RemoteCommand=squeue -u <USERNAME> -h" <HPC_HOST>
+# codex execpolicy check --pretty --rules <RULES_FILE> -- ssh <HPC_HOST> sbatch workflow.sbatch
+# codex execpolicy check --pretty --rules <RULES_FILE> -- ssh -o ClearAllForwardings=yes -T -o "RemoteCommand=squeue -u OTHER_USER -h" <HPC_HOST>
+#
+# The first case should match this prompt rule. The negative cases should not.
+# A prefix match is not exact full-argv matching. Keep review and runtime safety
+# controls in place even after a positive matcher test.
