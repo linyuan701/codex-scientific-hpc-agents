@@ -50,4 +50,4 @@ The file layout follows current official Codex support for repository-level `AGE
 
 ## Publication status
 
-This working tree is prepared for review. Git initialization and GitHub publication should occur only after a complete tree review, sanitization scan, and content/diff review.
+Publicly available as an experimental reusable agent configuration for scientific and Slurm-based HPC workflows.
