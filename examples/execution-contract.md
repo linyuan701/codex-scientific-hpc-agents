@@ -6,6 +6,12 @@ Use this template when the main agent delegates implementation or execution.
 
 State one concrete outcome.
 
+## Eligibility and scope
+
+- Main-owned task state: `ELIGIBLE`
+- Authorized task IDs or manifest rows: `<TASK_ID_OR_ELIGIBLE_SET>`
+- Downstream continuation: `not authorized` unless explicitly stated
+
 ## Authorized inputs
 
 - `<PROJECT_ROOT>/path/to/input`
@@ -24,6 +30,7 @@ State whether an existing output may be resumed. Default: refuse overwrite.
 - Local checks: `<EXACT_CHECKS>`
 - Remote commands: `<EXACT_COMMANDS_OR_COMMAND_CLASS>`
 - Slurm submission: `not authorized` or one resolved command with script and arguments
+- Batch manifest: `<PHASE_SPECIFIC_MANIFEST_OR_NOT_APPLICABLE>`
 
 Everything else is out of scope.
 
@@ -65,6 +72,7 @@ Stop and return evidence if:
 - a scientific parameter or method choice is unresolved;
 - resources or scope would need to change;
 - the resolved command differs materially from the authorized command;
+- an additional task or downstream phase would need to be opened;
 - a destructive action becomes necessary;
 - a runtime approval is denied.
 

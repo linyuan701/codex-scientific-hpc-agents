@@ -18,7 +18,11 @@ minimal/.codex/agents/network-worker.toml -> <PROJECT_ROOT>/.codex/agents/networ
 
 ## Install the full package
 
-Copy `full/AGENTS.md` and the entire `full/.codex/` directory into `<PROJECT_ROOT>`.
+Copy the contents of `full/` into `<PROJECT_ROOT>`. This includes `AGENTS.md`, `.codex/`, and generic state templates under `docs/` and `manifests/`.
+
+The templates are intentionally empty of scientific state. Customize `docs/PHASE_PLAN.md` for the project's dependency DAG and seven-field phase contracts. Initialize `docs/PROJECT_STATE.md`, `docs/DECISION_LOG.md`, and `manifests/RUN_LEDGER.tsv` only with accepted project facts.
+
+If persistent canonical state is unnecessary, use `minimal/`. Alternatively, remove the historian profile and state templates from a tailored full installation after reviewing the remaining role references.
 
 If the target repository already contains instructions or agent profiles, merge intentionally. Do not overwrite existing scientific safeguards without review.
 
@@ -30,6 +34,8 @@ Replace placeholders and add only project-relevant scientific rules:
 - `<HPC_HOST>`: SSH host alias;
 - `<PROJECT_ROOT>`: local project root;
 - `<REMOTE_PROJECT_ROOT>`: remote project root.
+- `<JOB_ID>`: scheduler job reference recorded only for a material run.
+- `<WORK_UNIT>` and `<TASK_ID>`: manifest-derived task identity.
 
 Document fixed scientific assumptions, immutable source locations, formal output locations, and explicit production boundaries in the target `AGENTS.md`. Keep credentials, tokens, private keys, real job IDs, and personal paths out of version control.
 
@@ -59,10 +65,13 @@ Confirm that:
 
 - the root `AGENTS.md` is loaded;
 - the expected custom agents are visible;
-- the worker is workspace-write and specialists are read-only;
+- the worker and historian are workspace-write, while curator, methodologist, and reviewer are read-only;
+- historian project instructions scope writes to `docs/PROJECT_STATE.md`, `docs/DECISION_LOG.md`, and `manifests/RUN_LEDGER.tsv`; `workspace-write` itself is not a file-specific access-control boundary;
 - the worker can describe the `NEEDS_MAIN_DECISION` return format;
 - no local paths, hosts, usernames, job IDs, or credentials are committed.
 
 ## Recommended first exercise
 
 Use a harmless local fixture and give the worker an execution contract that authorizes one small edit and one focused check. Then give it a deliberately incomplete contract and confirm it returns `NEEDS_MAIN_DECISION` to the main agent instead of asking the user.
+
+For the full package, also test a material checkpoint contract against placeholder state files. Confirm the historian returns `CHECKPOINT_WRITTEN`, `NO_CHECKPOINT_NEEDED`, or `NEEDS_MAIN_DECISION` and never edits agent configuration or scientific files.

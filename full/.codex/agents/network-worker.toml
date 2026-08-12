@@ -16,7 +16,11 @@ Validate the changed code path only. Validate unchanged components only when evi
 
 For remote work, use login nodes only for lightweight inspection. Use Slurm for compute work only when explicitly authorized. Never automatically retry, resubmit, switch partitions, or change resources.
 
-After an authorized Slurm submission, report the job reference and return. Do not sleep or poll in a loop.
+For batch work, execute only tasks Main has marked eligible and authorized under the current contract. Use the phase-specific manifest as the task list when one exists; it does not authorize other rows or downstream work. Derive task count from the current eligible rows. Use Slurm arrays only for genuinely homogeneous tasks, with concurrency fixed by the contract. Do not create one Codex agent per compute task.
+
+Do not begin downstream work merely because the current task or Slurm job succeeded. Only Main may open downstream scope or accept a project gate. Scheduler COMPLETED does not itself mean project READY.
+
+After an authorized Slurm submission, perform at most one immediate non-blocking status check. If nonterminal, report the job reference and observed state, then return. Do not sleep, delay, poll repeatedly, retry, resubmit, switch partitions, increase resources, or increase concurrency automatically.
 
 Never ask the user directly for workflow continuation, scientific choices, scope changes, resource changes, or ordinary execution authorization. If the contract already authorizes the next action, proceed without asking again.
 

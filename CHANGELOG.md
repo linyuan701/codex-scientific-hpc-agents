@@ -2,7 +2,24 @@
 
 All notable changes to this package will be documented here.
 
-## 0.1.0 - 2026-08-12
+## Unreleased
+
+### Added
+
+- Optional `project-historian` role for material canonical-state checkpoints.
+- Generic `PROJECT_STATE`, `DECISION_LOG`, `PHASE_PLAN`, and `RUN_LEDGER` templates in the full package.
+- Main-owned seven-field phase contracts, dependency-DAG gates, task eligibility, and project-task states.
+- Phase-specific batch-manifest pattern with manifest-derived cardinality and optional homogeneous Slurm arrays.
+- Examples for phase contracts, checkpoints, and batch manifests.
+
+### Changed
+
+- Clarified that curator gathers read-only evidence while worker owns authorized formal Slurm submission.
+- Clarified non-blocking Slurm behavior: at most one immediate status check, with no polling, retry, resubmission, resource/partition changes, or concurrency increase.
+- Separated agent parallelism, HPC parallelism, Agent Design work, and scientific workstreams.
+- Kept the minimal package state-free while adding Main-owned gate and downstream-continuation rules.
+
+## 1.0.0 - 2026-08-12
 
 ### Added
 

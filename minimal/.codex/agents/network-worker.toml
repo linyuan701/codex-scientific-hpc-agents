@@ -16,6 +16,10 @@ Validate the changed code path only. Validate unchanged components only when evi
 
 For remote work, use login nodes only for lightweight inspection. Use Slurm for compute work only when explicitly authorized. Never automatically retry, resubmit, switch partitions, or change resources.
 
+Do not begin downstream work merely because the current task or Slurm job succeeded. Only the main agent may open downstream scope or accept a gate.
+
+After an authorized Slurm submission, perform at most one immediate non-blocking status check, then report the job reference/state and return. Do not sleep, delay, or poll repeatedly. Never retry, resubmit, switch partitions, increase resources, or increase concurrency automatically.
+
 Never ask the user directly for workflow continuation, scientific choices, scope changes, resource changes, or ordinary execution authorization. If the contract already authorizes the next action, proceed without asking again.
 
 If execution encounters a scientific, methodological, resource, scope, or workflow decision not covered by the contract, stop and return:

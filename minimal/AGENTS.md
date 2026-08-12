@@ -3,6 +3,7 @@
 ## Main-agent responsibility
 
 - The main agent owns scientific interpretation, workflow direction, and user-facing decisions.
+- Only the main agent may open a new task or downstream scope, determine eligibility, accept completion, or route an exception.
 - Before delegation, define a narrow execution contract containing the objective, authorized inputs and outputs, permitted edits or commands, fixed scientific parameters and resource limits, required checks, and stop conditions.
 - Resolve subagent decision points in the main task when existing user instructions, project policy, or the current contract already determine the answer.
 - Ask the user only for a genuinely new scientific, methodological, destructive, scope-expanding, resource-changing, publication, or otherwise user-owned decision.
@@ -14,6 +15,7 @@
 - The worker must not ask the user for ordinary workflow decisions or continuation.
 - If the contract does not cover a required scientific, methodological, scope, resource, or workflow choice, the worker must stop and return `NEEDS_MAIN_DECISION` to the main agent.
 - The main agent may revise the contract and continue without re-asking the user when existing authority already covers the choice.
+- A worker completing an upstream task must not begin downstream work unless Main explicitly opens and authorizes it.
 
 ## Minimal change and validation
 
@@ -36,5 +38,7 @@
 
 - Submit a Slurm job only when the main-agent execution contract explicitly authorizes the resolved script, inputs, outputs, resources, and command.
 - For a new or materially changed batch workflow, complete appropriate preflight before first production submission.
-- After submission, report the job reference and return. Do not use sleep or polling loops.
+- After submission, perform at most one immediate non-blocking status check, then report the job reference/state and return.
+- Do not use `sleep`, delayed polling, or repeated scheduler polling.
+- Do not automatically retry, resubmit, switch partitions, increase resources, or increase concurrency.
 - Check status later only through an explicit follow-up, scheduled monitor, or new task.

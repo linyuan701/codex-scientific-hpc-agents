@@ -1,0 +1,2 @@
+run_id	phase	task	job_id	state	result	canonical_output	note
+<RUN_ID>	<PROJECT_PHASE>	<TASK_ID>	<JOB_ID>	<TERMINAL_EXECUTION_STATE>	<ACCEPTED_PROJECT_CONSEQUENCE>	<OUTPUT_ARTIFACT>	<MATERIAL_NOTE>

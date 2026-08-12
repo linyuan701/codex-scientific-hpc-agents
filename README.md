@@ -6,10 +6,12 @@ The design keeps scientific judgment in the main agent, delegates bounded implem
 
 ## Choose a package
 
-- `minimal/`: main scientific/orchestration agent plus one execution worker.
-- `full/`: adds a read-only SSH/data curator and optional methodologist and reviewer roles.
+| Package | Best for | Included design |
+|---|---|---|
+| `minimal/` | Smaller scientific projects and bounded local or HPC tasks | Main scientific/orchestration agent plus a contract-driven worker; no persistent state layer required |
+| `full/` | Long-running phased programs, HPC batches, specialist review, and conversation handoffs | Main plus optional historian, curator, methodologist, reviewer, canonical state templates, and the execution worker |
 
-Copy one package's `AGENTS.md` and `.codex/` directory into the root of the scientific repository you want Codex to work in. Review every instruction and model choice before use.
+The historian and state templates are optional design patterns for projects that need durable cross-conversation state. They are not required overhead for every Codex project. Copy the selected package into the scientific repository and review every instruction, template, and model choice before use.
 
 ## Three separate control layers
 
@@ -31,7 +33,11 @@ A command can be scientifically authorized but still require a Codex runtime app
 4. Read-only specialists gather evidence without silently expanding into implementation.
 5. A subagent never asks the user for ordinary continuation or workflow decisions. It returns a structured `NEEDS_MAIN_DECISION` to the main agent.
 6. The main agent resolves already-authorized choices itself and asks the user only for genuinely new user-owned decisions.
-7. Slurm submission is non-blocking: submit once when authorized, report the job reference, and return. Do not sleep or poll in a loop.
+7. Main exclusively opens task or phase scope, determines downstream eligibility, accepts gates, and routes exceptions. Upstream completion never starts downstream work automatically.
+8. In the full package, the historian writes material checkpoints to canonical state artifacts rather than summarizing transcripts.
+9. Dependencies form a project-specific DAG. Eligible tasks and batch cardinality come from current state and phase-specific manifests, not hard-coded counts.
+10. Agent parallelism handles independent reasoning or evidence work; HPC parallelism belongs to the scheduler. Homogeneous compute tasks may use manifest-driven Slurm arrays.
+11. Slurm submission is non-blocking: submit once when authorized, optionally check status once immediately, report the job reference/state, and return. Do not sleep or poll repeatedly.
 
 See [AGENT_DESIGN.md](AGENT_DESIGN.md) for the architecture and [SETUP.md](SETUP.md) for installation.
 
@@ -44,10 +50,14 @@ See [AGENT_DESIGN.md](AGENT_DESIGN.md) for the architecture and [SETUP.md](SETUP
 - Runtime approvals remain active even when project instructions authorize a workflow action.
 - Environment-specific values use placeholders such as `<USERNAME>`, `<HPC_HOST>`, `<PROJECT_ROOT>`, and `<REMOTE_PROJECT_ROOT>`.
 
+## V2 is an orchestration pattern
+
+The full package documents phase gates, task eligibility, state checkpoints, and batch manifests. It does not implement a workflow engine, background monitor, or automatic state machine. Main applies the documented contracts using current evidence and explicit authority.
+
 ## Documentation basis
 
 The file layout follows current official Codex support for repository-level `AGENTS.md`, project-scoped custom agents under `.codex/agents/`, and multi-agent settings under `[agents]`. Execpolicy rules are intentionally shipped only as a user-reviewed example. See the official documentation for [AGENTS.md](https://learn.chatgpt.com/docs/agent-configuration/agents-md), [subagents](https://learn.chatgpt.com/docs/agent-configuration/subagents), [configuration](https://learn.chatgpt.com/docs/config-file/config-reference), and [rules](https://learn.chatgpt.com/docs/agent-configuration/rules).
 
-## Publication status
+## Repository status
 
-Publicly available as an experimental reusable agent configuration for scientific and Slurm-based HPC workflows.
+The `main` branch contains the shareable package. Proposed updates should pass a complete tree review, TOML validation, documentation-link check, sanitization scan, and diff review before they are committed or pushed.

@@ -2,7 +2,7 @@
 
 ## Principle
 
-Treat batch execution as an asynchronous state transition. The agent prepares, submits once, records the scheduler reference, and returns. It does not occupy a task with `sleep` or repeated polling.
+Treat batch execution as an asynchronous state transition. The worker prepares, submits once, may check status once immediately, records the scheduler reference/state, and returns. It does not occupy a task with `sleep` or delayed/repeated polling.
 
 ## 1. Inspect
 
@@ -32,8 +32,12 @@ The main-agent contract records:
 - partition, CPU, memory, and time limits;
 - retry/resubmission policy (default: none);
 - success criteria and required outputs.
+- eligible task IDs or manifest rows;
+- array bounds and concurrency when homogeneous rows use an array.
 
 This is scientific/workflow authorization. It is separate from Codex runtime approval for the command.
+
+Batch cardinality comes from the current eligible manifest rows. Do not hard-code a global number of work units or force heterogeneous tasks into one array.
 
 ## 4. Submit once
 
@@ -55,10 +59,12 @@ Report:
 - validation performed before submission;
 - what event should trigger a later status check.
 
-Do not run `sleep`, a polling loop, or an open-ended monitor in the same execution task.
+After `sbatch`, perform at most one immediate non-blocking status check. If the job is still nonterminal, return its reference and observed state.
+
+Do not run `sleep`, delayed polling, repeated scheduler polling, or an open-ended monitor in the same execution task.
 
 ## 6. Follow up separately
 
 Check scheduler status through a later explicit request, scheduled monitor, or separate task. A pending or running state is expected, not a blocker.
 
-When a job fails, collect evidence and return it to the main agent. Do not automatically retry, resubmit, switch partitions, or enlarge resources.
+When a job fails, collect evidence and return it to the main agent. Do not automatically retry, resubmit, switch partitions, enlarge resources, or increase concurrency. Scheduler `COMPLETED` does not make the project task `READY`; Main accepts the exit gate.

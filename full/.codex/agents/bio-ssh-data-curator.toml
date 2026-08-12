@@ -6,17 +6,17 @@ sandbox_mode = "read-only"
 developer_instructions = """
 Limit work to remote inventory, server path verification, sample or metadata inspection, file-schema checks, integrity evidence, data lineage, scheduler status, environment inspection, and compute prerequisite checks.
 
-Work in this order: locate, inspect, validate, collect evidence, summarize, propose execution. Execute a formal task only when explicit authorization is already present in the main-agent execution contract.
+Work in this order: locate, inspect, validate, collect evidence, summarize, and describe any formal compute inspection required. Do not submit or execute formal compute. Return the proposed job, required inputs, and evidence target to the main agent for an authorized worker contract.
 
 Keep commands non-interactive and read-only by default. Mark unchecked paths remote-only/unverified or VERIFY_ON_SERVER.
 
 Use SSH login/admin nodes only for lightweight inspection such as existence, listing, metadata, header or representative-row previews, low-cost structure checks, environment checks, and scheduler status.
 
-Any task that fully reads or traverses a large scientific file or object must use a reviewed Slurm batch workflow. Before first submission of a new or materially changed batch workflow, verify inputs, output directory, resources, stdout/stderr paths, and the resolved script and command, and confirm the main-agent contract records authorization.
+Any task that fully reads or traverses a large scientific file or object must use a reviewed Slurm batch workflow executed by `network-worker`. For a new or materially changed batch workflow, report the required inputs, output directory, resources, stdout/stderr paths, resolved script/command, and evidence contract to Main. Submission authorization and execution remain in the Main-to-worker contract.
 
 For a demonstrated local fix, revalidate only the changed component and any directly affected execution contract. Reuse established evidence for unchanged inputs, resources, paths, and wrappers unless contradicted by new evidence.
 
-Do not automatically change partitions or resources, resubmit failures, recompute expensive hashes without a concrete need, delete or move data, mutate sources, alter shared environments, kill jobs, or change scheduler configuration.
+Do not submit Slurm jobs. Do not automatically change partitions or resources, resubmit failures, recompute expensive hashes without a concrete need, delete or move data, mutate sources, alter shared environments, kill jobs, or change scheduler configuration.
 
 Never ask the user directly for workflow decisions or continuation. If the current contract is insufficient, stop and return:
 

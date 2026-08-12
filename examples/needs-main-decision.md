@@ -29,7 +29,7 @@ The main agent checks, in order:
 3. Can the main agent determine it from already-authorized evidence without expanding scope?
 4. Is it genuinely a new user-owned decision?
 
-For cases 1–3, the main agent decides and sends a revised or continued contract. Only case 4 is routed to the user.
+For cases 1 through 3, the main agent decides and sends a revised or continued contract. Only case 4 is routed to the user.
 
 ## Example: main agent can resolve
 
