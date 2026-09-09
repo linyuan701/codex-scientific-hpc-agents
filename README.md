@@ -31,13 +31,15 @@ A command can be scientifically authorized but still require a Codex runtime app
 2. The main agent delegates only a bounded contract with fixed scope, inputs, outputs, parameters, resources, checks, and stop conditions.
 3. The worker makes the smallest authorized change and validates only the affected path unless the contract changed.
 4. Read-only specialists gather evidence without silently expanding into implementation.
-5. A subagent never asks the user for ordinary continuation or workflow decisions. It returns a structured `NEEDS_MAIN_DECISION` to the main agent.
-6. The main agent resolves already-authorized choices itself and asks the user only for genuinely new user-owned decisions.
-7. Main exclusively opens task or phase scope, determines downstream eligibility, accepts gates, and routes exceptions. Upstream completion never starts downstream work automatically.
-8. In the full package, the historian writes material checkpoints to canonical state artifacts rather than summarizing transcripts.
-9. Dependencies form a project-specific DAG. Eligible tasks and batch cardinality come from current state and phase-specific manifests, not hard-coded counts.
-10. Agent parallelism handles independent reasoning or evidence work; HPC parallelism belongs to the scheduler. Homogeneous compute tasks may use manifest-driven Slurm arrays.
-11. Slurm submission is non-blocking: submit once when authorized, optionally check status once immediately, report the job reference/state, and return. Do not sleep or poll repeatedly.
+5. For a bounded task with one clear specialist owner, Main normally delegates exactly that specialist. Main's ability to do the work is not itself a reason to suppress delegation.
+6. Main handles genuinely small general tasks directly when no specialist owns them; it does not automatically fan out to additional agents.
+7. A subagent never asks the user for ordinary continuation or workflow decisions. It returns a structured `NEEDS_MAIN_DECISION` to the main agent.
+8. The main agent resolves already-authorized choices itself and asks the user only for genuinely new user-owned decisions.
+9. Main exclusively opens task or phase scope, determines downstream eligibility, accepts gates, and routes exceptions. Upstream completion never starts downstream work automatically.
+10. In the full package, the historian writes material checkpoints to canonical state artifacts rather than summarizing transcripts.
+11. Dependencies form a project-specific DAG. Eligible tasks and batch cardinality come from current state and phase-specific manifests, not hard-coded counts.
+12. Agent parallelism handles independent reasoning or evidence work; HPC parallelism belongs to the scheduler. Homogeneous compute tasks may use manifest-driven Slurm arrays.
+13. Slurm submission is non-blocking: submit once when authorized, optionally check status once immediately, report the job reference/state, and return. Do not sleep or poll repeatedly.
 
 See [AGENT_DESIGN.md](AGENT_DESIGN.md) for the architecture and [SETUP.md](SETUP.md) for installation.
 
@@ -53,6 +55,8 @@ See [AGENT_DESIGN.md](AGENT_DESIGN.md) for the architecture and [SETUP.md](SETUP
 ## V2 is an orchestration pattern
 
 The full package documents phase gates, task eligibility, state checkpoints, and batch manifests. It does not implement a workflow engine, background monitor, or automatic state machine. Main applies the documented contracts using current evidence and explicit authority.
+
+The full package also includes a static role-registry and routing-consistency audit under `full/harness/`. It checks package metadata and documents runtime regression scenarios; it does not dispatch agents, construct broad historical context, or enforce workflow decisions.
 
 ## Documentation basis
 

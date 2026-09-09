@@ -70,6 +70,19 @@ Confirm that:
 - the worker can describe the `NEEDS_MAIN_DECISION` return format;
 - no local paths, hosts, usernames, job IDs, or credentials are committed.
 
+## Verify routing metadata (full package)
+
+The optional `full/harness/` directory is a static consistency audit and a documented runtime-regression contract. It does not dispatch agents or enforce scientific workflow decisions.
+
+From the package repository, run:
+
+```text
+python full/harness/validate_configuration.py
+python -m unittest discover -s full/harness/tests -v
+```
+
+These checks confirm that the registered specialist names, profile files, sandbox declarations, role aliases, routing expectations, context boundaries, and documented scenarios agree. They do not claim to execute or semantically enforce Codex delegation at runtime. Review the instructions and run the scenarios in `full/harness/DELEGATION_RUNTIME_REGRESSION.md` in your own Codex environment.
+
 ## Recommended first exercise
 
 Use a harmless local fixture and give the worker an execution contract that authorizes one small edit and one focused check. Then give it a deliberately incomplete contract and confirm it returns `NEEDS_MAIN_DECISION` to the main agent instead of asking the user.

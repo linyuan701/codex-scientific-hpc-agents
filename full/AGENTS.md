@@ -23,12 +23,22 @@
 
 ## Role routing
 
+- Avoid unnecessary multi-agent fan-out, not clear specialist delegation. When one bounded task has a clear role owner, Main normally delegates exactly that specialist; Main being able to do the task is not sufficient reason to handle it directly.
+- Main may handle genuinely small general work directly when no specialist owns it, delegation overhead would be disproportionate, or the work requires a Main- or user-owned decision. Apply this exception narrowly.
 - Use `network-worker` for bounded edits, lightweight checks, approved commands, and explicitly authorized Slurm submission.
 - Use `project-historian` to write stable canonical state at material checkpoints; it does not decide science or execute workflows.
 - Use `bio-ssh-data-curator` for read-only remote inventory, path and metadata checks, schemas, lineage, environments, prerequisites, and scheduler status. It may specify a required formal inspection job but does not submit it.
 - Use `network-methodologist` when assumptions, comparability, confounds, sensitivity, or an unresolved methods choice need focused analysis.
 - Use `network-reviewer` selectively when independent review addresses a concrete code, data, execution, or claims risk. Do not require a review cycle for every demonstrated local bug.
-- Prefer parallel agents only for independent read-heavy work. Avoid concurrent edits to the same files.
+- Do not automatically add another specialist after a primary delegation. A second role requires a concrete methodological, review, provenance/checkpoint, environment/data-inspection, or execution gate.
+- Prefer parallel agents only for independent read-heavy work with distinct evidence or edit scopes. Avoid concurrent edits to the same files.
+
+## Registry, aliases, and context boundaries
+
+- The static metadata in `harness/agent_registry.json` and `harness/routing_expectations.json` is an audit/configuration aid. It does not dispatch agents, enforce routing, or implement a workflow engine.
+- Canonical specialist names are `project-historian`, `bio-ssh-data-curator`, `network-worker`, `network-methodologist`, and `network-reviewer`; their matching profile files live in `.codex/agents/`.
+- The compatibility alias `historian/statekeeper` resolves unambiguously to `project-historian` in the audit metadata. Select the canonical profile name when invoking a Codex custom agent.
+- Delegation context is contract-scoped: task specialists receive the current contract and needed evidence, not broad historical chat recovery. The historian receives only the previous checkpoint and an accepted delta.
 
 ## Subagent decision boundary
 

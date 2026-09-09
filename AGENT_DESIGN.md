@@ -21,6 +21,12 @@ The main agent remains in the user-facing task. It:
 
 The main agent is defined primarily by the package's `AGENTS.md` and top-level `.codex/config.toml`; it is not a custom subagent profile.
 
+### Selective single-specialist delegation
+
+Avoiding unnecessary multi-agent fan-out is not the same as avoiding specialist delegation. When one bounded task has a clear role owner, Main normally delegates exactly that specialist even when Main could technically complete the task itself. Main may handle a genuinely small general task directly when no specialist owns it, delegation overhead would be disproportionate, or the task requires a decision reserved for Main or the user.
+
+Do not automatically add a second specialist after the primary one. A second role needs a concrete methodological, review, provenance/checkpoint, environment, data-inspection, or execution gate. This reduces duplicated context and fan-out without suppressing legitimate specialist work.
+
 ### Optional project historian
 
 The full package adds a canonical project-state keeper for long-running work. The historian writes only material, Main-authorized checkpoints to:
@@ -61,6 +67,14 @@ The methodologist reviews assumptions, comparability, confounds, sensitivity ana
 ### Optional reviewer
 
 The reviewer independently checks a concrete risk: code/data-contract mismatch, unsupported claims, unsafe execution, data mutation, missing failure handling, or inadequate validation. Review is selective. A demonstrated local bug does not automatically require a separate review cycle.
+
+## Role registry and routing audit
+
+The full package ships static metadata in `full/harness/` to keep custom-agent profiles, documented role ownership, routing expectations, aliases, and declared context boundaries aligned. It is a configuration/audit aid only: it does not select agents, dispatch tasks, create a workflow engine, or construct broad historical context.
+
+The canonical specialist names are `project-historian`, `bio-ssh-data-curator`, `network-worker`, `network-methodologist`, and `network-reviewer`. The compatibility alias `historian/statekeeper` resolves only to `project-historian` in this audit metadata; users should still select the canonical custom-agent profile in Codex.
+
+Context is contract-scoped. A task specialist receives the current delegated contract and necessary evidence, not a whole-project transcript. The historian receives the previous canonical checkpoint plus an accepted delta only.
 
 ## Decision routing
 
@@ -152,7 +166,7 @@ Running or pending state is not itself a blocker. Do not use `sleep`, delayed or
 
 ## Parallelism
 
-Agent parallelism is for independent cognitive or evidence work: curator inspection, methodologist analysis, reviewer review, and historian checkpoints. Avoid concurrent edits to the same files. Do not create one Codex agent or conversation per compute task; HPC parallelism belongs to the scheduler.
+Agent parallelism is for independent cognitive or evidence work: curator inspection, methodologist analysis, reviewer review, and historian checkpoints. Avoid concurrent edits to the same files. Do not create one Codex agent or conversation per compute task; HPC parallelism belongs to the scheduler. Select one primary role before considering parallel work; do not treat every bounded task as a multi-agent task.
 
 ## Workstream separation
 

@@ -1,0 +1,39 @@
+{
+  "schema_version": "role-registry-v1",
+  "purpose": "Static audit metadata; not an agent dispatcher or workflow engine.",
+  "role_aliases": {
+    "historian/statekeeper": "project-historian"
+  },
+  "roles": {
+    "project-historian": {
+      "profile": "project-historian.toml",
+      "sandbox_mode": "workspace-write",
+      "purpose": "Main-authorized canonical checkpoint, accepted-state, provenance, and lineage recording",
+      "context_boundary": "previous canonical checkpoint plus accepted delta only"
+    },
+    "bio-ssh-data-curator": {
+      "profile": "bio-ssh-data-curator.toml",
+      "sandbox_mode": "read-only",
+      "purpose": "Remote data, path, metadata, environment, HPC, and scheduler inspection",
+      "context_boundary": "current delegated contract and required inspection evidence"
+    },
+    "network-worker": {
+      "profile": "network-worker.toml",
+      "sandbox_mode": "workspace-write",
+      "purpose": "Bounded implementation, coding, execution, and authorized Slurm submission",
+      "context_boundary": "current explicit execution contract and required inputs"
+    },
+    "network-methodologist": {
+      "profile": "network-methodologist.toml",
+      "sandbox_mode": "read-only",
+      "purpose": "Methodological, statistical, and scientific-design evaluation",
+      "context_boundary": "current methods question, fixed decisions, and relevant evidence"
+    },
+    "network-reviewer": {
+      "profile": "network-reviewer.toml",
+      "sandbox_mode": "read-only",
+      "purpose": "Independent implementation, lineage, execution, and result review",
+      "context_boundary": "concrete review scope, contract, and evidence"
+    }
+  }
+}

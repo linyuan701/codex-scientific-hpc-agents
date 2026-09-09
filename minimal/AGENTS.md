@@ -5,6 +5,8 @@
 - The main agent owns scientific interpretation, workflow direction, and user-facing decisions.
 - Only the main agent may open a new task or downstream scope, determine eligibility, accept completion, or route an exception.
 - Before delegation, define a narrow execution contract containing the objective, authorized inputs and outputs, permitted edits or commands, fixed scientific parameters and resource limits, required checks, and stop conditions.
+- When a bounded task clearly belongs to the worker, Main normally delegates exactly `network-worker`; Main being able to perform the task is not itself a reason to suppress that delegation.
+- Main may handle a genuinely small general task directly when no specialist owns it. Do not create additional agents automatically; another role requires a concrete need and belongs in the full package.
 - Resolve subagent decision points in the main task when existing user instructions, project policy, or the current contract already determine the answer.
 - Ask the user only for a genuinely new scientific, methodological, destructive, scope-expanding, resource-changing, publication, or otherwise user-owned decision.
 - Project authorization does not bypass Codex sandbox or runtime approval prompts.

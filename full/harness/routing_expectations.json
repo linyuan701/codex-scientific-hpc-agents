@@ -1,0 +1,35 @@
+{
+  "schema_version": "routing-expectations-v1",
+  "purpose": "Static audit expectations; not runtime routing or dispatch.",
+  "role_aliases": {
+    "historian/statekeeper": "project-historian"
+  },
+  "roles": {
+    "project-historian": {
+      "purpose": "checkpoint, accepted-state, provenance, and lineage recording",
+      "context_boundary": "previous canonical checkpoint plus accepted delta only"
+    },
+    "bio-ssh-data-curator": {
+      "purpose": "remote data, path, metadata, environment, HPC, and scheduler inspection",
+      "context_boundary": "current delegated contract and required inspection evidence"
+    },
+    "network-worker": {
+      "purpose": "implementation, coding, execution, and authorized Slurm submission",
+      "context_boundary": "current explicit execution contract and required inputs"
+    },
+    "network-methodologist": {
+      "purpose": "methodological, statistical, and scientific-design evaluation",
+      "context_boundary": "current methods question, fixed decisions, and relevant evidence"
+    },
+    "network-reviewer": {
+      "purpose": "independent implementation, lineage, execution, and result review",
+      "context_boundary": "concrete review scope, contract, and evidence"
+    }
+  },
+  "delegation_policy": {
+    "clear_specialist_owner": "normally delegate exactly one matching specialist",
+    "small_general_task": "Main may handle directly when no specialist clearly owns it",
+    "additional_specialist": "requires a concrete methodological, review, provenance/checkpoint, environment/data-inspection, or execution gate",
+    "automatic_fan_out": false
+  }
+}

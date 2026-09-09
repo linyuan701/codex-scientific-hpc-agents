@@ -6,6 +6,17 @@ All notable changes to this package will be documented here.
 
 ### Added
 
+- Static full-package role registry, routing-expectation metadata, configuration audit, and documented delegation runtime-regression scenarios.
+
+### Changed
+
+- Clarified selective single-specialist delegation: avoid unnecessary fan-out without suppressing a clear specialist owner.
+- Documented role ownership, compatibility alias handling, and contract-scoped context boundaries without adding a dispatcher or workflow engine.
+
+## 0.2.0 - 2026-08-12
+
+### Added
+
 - Optional `project-historian` role for material canonical-state checkpoints.
 - Generic `PROJECT_STATE`, `DECISION_LOG`, `PHASE_PLAN`, and `RUN_LEDGER` templates in the full package.
 - Main-owned seven-field phase contracts, dependency-DAG gates, task eligibility, and project-task states.
